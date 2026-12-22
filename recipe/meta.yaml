@@ -1,5 +1,5 @@
 {% set name = "py-readability-metrics" %}
-{% set version = "1.4.5" %}
+{% set version = "1.6.0" %}
 
 
 package:
@@ -7,13 +7,13 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/py-readability-metrics-{{ version }}.tar.gz
-  sha256: 465b7ffa1063f2448bf791dac50f9117d8c2bf06d931bbb0955606e14c4b3ddc
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
+  sha256: e10bed3507d65292b5c58b1b729d10a64c2f53b7bacdfce4cabe9c80ba1f66a3
   patches:
     - 0001-Windows-install-fix.patch
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
 
